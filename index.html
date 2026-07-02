@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Elena Marsh, MD, FACC — Cardiology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFF3F1;
+    --paper-dim:#E4EAE7;
+    --ink:#16242B;
+    --ink-soft:#3B4A50;
+    --teal:#3F6B63;
+    --teal-deep:#2C4E48;
+    --brass:#AD8752;
+    --rose:#A9604F;
+    --line:rgba(22,36,43,0.14);
+    --radius:2px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,243,241,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-size:19px; font-weight:600;
+  }
+  .brand .mark{width:22px; height:22px; flex-shrink:0;}
+  .navlinks{display:flex; gap:36px; align-items:center;}
+  .navlinks a{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.08em;
+    color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .navlinks a:hover{color:var(--teal-deep);}
+  .navlinks .cta{
+    color:var(--paper); background:var(--ink);
+    padding:10px 18px; border-radius:var(--radius);
+    letter-spacing:0.06em;
+  }
+  .navlinks .cta:hover{background:var(--teal-deep);}
+  .navtoggle{display:none;}
+
+  @media (max-width:760px){
+    .navlinks{
+      position:fixed; inset:76px 0 0 0; background:var(--paper);
+      flex-direction:column; justify-content:flex-start; padding:40px 32px;
+      gap:28px; transform:translateX(100%); transition:transform .3s ease;
+    }
+    .navlinks.open{transform:translateX(0);}
+    .navtoggle{
+      display:block; background:none; border:none; cursor:pointer;
+      width:28px; height:20px; position:relative;
+    }
+    .navtoggle span{
+      position:absolute; left:0; right:0; height:2px; background:var(--ink);
+      transition:all .25s ease;
+    }
+    .navtoggle span:nth-child(1){top:0;}
+    .navtoggle span:nth-child(2){top:9px;}
+    .navtoggle span:nth-child(3){top:18px;}
+  }
+
+  /* ---------- PULSE DIVIDER (signature element) ---------- */
+  .pulse{
+    width:100%; overflow:hidden; display:block;
+  }
+  .pulse svg{width:100%; height:auto; display:block;}
+  .pulse path{
+    fill:none; stroke:var(--teal); stroke-width:1.6;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .pulse.brass path{stroke:var(--brass);}
+  .pulse.in-view path{stroke-dashoffset:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 40px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--teal-deep); margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--brass);
+  }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 62px);
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 em{font-style:italic; color:var(--teal-deep);}
+  .hero p.lede{
+    font-size:18px; color:var(--ink-soft); max-width:46ch; margin-bottom:32px;
+  }
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 24px; border-radius:var(--radius);
+    font-size:13px; text-transform:uppercase; letter-spacing:0.08em;
+    border:1px solid var(--ink); cursor:pointer;
+    transition:all .2s ease;
+  }
+  .btn-solid{background:var(--ink); color:var(--paper);}
+  .btn-solid:hover{background:var(--teal-deep); border-color:var(--teal-deep);}
+  .btn-outline{background:transparent; color:var(--ink); border-color:var(--ink);}
+  .btn-outline:hover{background:var(--ink); color:var(--paper);}
+
+  .hero-panel{
+    background:var(--ink); color:var(--paper);
+    border-radius:var(--radius);
+    padding:36px 32px;
+    position:relative;
+  }
+  .hero-panel .readout{
+    font-size:12px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--brass); margin-bottom:18px;
+  }
+  .stat-row{
+    display:flex; justify-content:space-between; padding:14px 0;
+    border-bottom:1px solid rgba(239,243,241,0.14);
+  }
+  .stat-row:last-child{border-bottom:none;}
+  .stat-num{font-family:'Fraunces', serif; font-size:26px;}
+  .stat-label{font-size:12px; color:rgba(239,243,241,0.6); text-align:right; max-width:14ch;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:88px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px; gap:24px; flex-wrap:wrap;
+  }
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);}
+  .section-note{
+    max-width:32ch; font-size:14px; color:var(--ink-soft);
+    border-left:2px solid var(--brass); padding-left:16px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start;
+  }
+  .about-figure{
+    background:var(--paper-dim); border:1px solid var(--line);
+    border-radius:var(--radius); padding:28px; position:sticky; top:110px;
+  }
+  .about-figure svg{width:100%; height:auto;}
+  .about-figure figcaption{
+    margin-top:16px; font-size:12px; color:var(--ink-soft);
+    text-align:center; font-family:'IBM Plex Mono', monospace;
+  }
+  .about-body p{margin-bottom:18px; color:var(--ink-soft); max-width:60ch;}
+  .about-body p:first-of-type{
+    font-size:19px; color:var(--ink); font-family:'Fraunces', serif; font-weight:400;
+  }
+  .credential-list{
+    list-style:none; margin-top:28px; display:grid; gap:10px;
+  }
+  .credential-list li{
+    display:flex; gap:12px; align-items:baseline; font-size:14px; color:var(--ink-soft);
+  }
+  .credential-list li::before{
+    content:''; width:6px; height:6px; border-radius:50%; background:var(--teal);
+    flex-shrink:0; transform:translateY(-2px);
+  }
+
+  /* ---------- SPECIALTIES ---------- */
+  .spec-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .spec-card{
+    background:var(--paper); padding:36px 30px; transition:background .25s ease;
+  }
+  .spec-card:hover{background:var(--paper-dim);}
+  .spec-card .num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--brass); margin-bottom:22px; display:block;
+  }
+  .spec-card h3{font-size:21px; margin-bottom:12px;}
+  .spec-card p{font-size:14px; color:var(--ink-soft);}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .tl-item{position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-33px; top:4px; width:9px; height:9px;
+    border-radius:50%; background:var(--paper); border:2px solid var(--teal);
+  }
+  .tl-year{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal-deep); margin-bottom:6px; display:block;}
+  .tl-item h3{font-size:19px; margin-bottom:6px;}
+  .tl-item p{font-size:14px; color:var(--ink-soft); max-width:56ch;}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy{
+    background:var(--ink); color:var(--paper); border-radius:var(--radius);
+  }
+  .philosophy .wrap{padding:64px 32px;}
+  .philosophy blockquote{
+    font-family:'Fraunces', serif; font-size:clamp(24px,3.4vw,34px);
+    line-height:1.35; font-weight:400; max-width:24ch; font-style:italic;
+  }
+  .philosophy cite{
+    display:block; margin-top:24px; font-style:normal; font-size:13px;
+    color:var(--brass); font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .testi-card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:28px;
+    background:var(--paper); display:flex; flex-direction:column; gap:18px;
+  }
+  .testi-card p{font-size:15px; color:var(--ink-soft); flex-grow:1;}
+  .testi-who{display:flex; align-items:center; gap:10px; font-size:13px;}
+  .testi-who .dot{width:8px; height:8px; border-radius:50%; background:var(--brass);}
+
+  /* ---------- RESEARCH ---------- */
+  .research-list{display:grid; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .research-item{
+    background:var(--paper); padding:22px 26px; display:grid;
+    grid-template-columns:110px 1fr; gap:24px; align-items:baseline;
+  }
+  .research-item .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    color:var(--teal-deep); letter-spacing:0.06em;
+  }
+  .research-item h3{font-size:16px; font-weight:500; margin-bottom:4px;}
+  .research-item p{font-size:13px; color:var(--ink-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px;
+  }
+  .contact-info dl{display:grid; gap:22px;}
+  .contact-info dt{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass); margin-bottom:4px;
+  }
+  .contact-info dd{font-size:16px;}
+  .form-field{margin-bottom:18px;}
+  .form-field label{
+    display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--ink-soft); margin-bottom:8px;
+  }
+  .form-field input, .form-field textarea{
+    width:100%; padding:12px 14px; border:1px solid var(--line); background:var(--paper);
+    border-radius:var(--radius); font-family:'Inter', sans-serif; font-size:14px; color:var(--ink);
+  }
+  .form-field input:focus, .form-field textarea:focus{
+    outline:2px solid var(--teal); outline-offset:1px;
+  }
+  .form-field textarea{resize:vertical; min-height:100px;}
+
+  footer{
+    border-top:1px solid var(--line); padding:36px 0; font-size:13px; color:var(--ink-soft);
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .pulse path{stroke-dashoffset:0; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-figure{position:static;}
+    .spec-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .research-item{grid-template-columns:1fr; gap:6px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M2 12h4l2-7 3 14 2.5-9 1.5 4h7" stroke="#3F6B63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Elena Marsh, MD
+    </div>
+    <button class="navtoggle" aria-label="Toggle menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#specialties">Specialties</a>
+      <a href="#timeline">Training</a>
+      <a href="#research">Research</a>
+      <a href="#contact" class="cta">Book a Visit</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Interventional &amp; Preventive Cardiology</div>
+      <h1>Twenty years spent<br>listening to the <em>heart's</em><br>own account of itself.</h1>
+      <p class="lede">Dr. Elena Marsh treats coronary disease early, explains it plainly, and stays with patients long after the procedure ends. Based at Marsh Cardiology Associates.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-solid">Book a Visit</a>
+        <a href="#about" class="btn btn-outline">Read Dr. Marsh's Approach</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="readout">Practice Readout</div>
+      <div class="stat-row"><span class="stat-num mono">19 yrs</span><span class="stat-label">in clinical cardiology practice</span></div>
+      <div class="stat-row"><span class="stat-num mono">6,400+</span><span class="stat-label">catheterizations performed</span></div>
+      <div class="stat-row"><span class="stat-num mono">FACC</span><span class="stat-label">Fellow, American College of Cardiology</span></div>
+      <div class="stat-row"><span class="stat-num mono">3</span><span class="stat-label">languages spoken in clinic</span></div>
+    </div>
+  </div>
+  <div class="pulse" id="pulse-hero">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <path d="M0 45 H430 L460 45 L475 12 L495 78 L515 45 L545 45 H600 L620 20 L638 70 L656 45 H1200"/>
+    </svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <figure class="about-figure reveal">
+      <svg viewBox="0 0 320 380" fill="none">
+        <rect x="0" y="0" width="320" height="380" fill="none"/>
+        <path d="M160 40C120 10 55 25 40 80C25 140 80 190 160 250C240 190 295 140 280 80C265 25 200 10 160 40Z" stroke="#3F6B63" stroke-width="1.6"/>
+        <path d="M30 150 H100 L118 110 L140 195 L160 150 L180 150 L196 125 L212 175 L228 150 H290" stroke="#AD8752" stroke-width="1.6" fill="none"/>
+        <circle cx="160" cy="150" r="3" fill="#16242B"/>
+        <text x="160" y="300" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#3B4A50">FIG. 1 — SINUS RHYTHM</text>
+        <text x="160" y="320" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#3B4A50">M. CLINIC, EST. 2007</text>
+      </svg>
+      <figcaption>Illustration in the style of the clinic's original 2007 intake chart</figcaption>
+    </figure>
+    <div class="about-body">
+      <div class="eyebrow">About Dr. Marsh</div>
+      <h2 style="margin-bottom:24px; font-size:clamp(26px,3vw,34px);">Medicine explained the way it should have been from the start.</h2>
+      <p>Dr. Marsh started her career convinced that half of cardiac anxiety comes not from the disease but from not understanding it — so she built a practice around slowing down long enough to explain what's actually happening inside the chest.</p>
+      <p>She trained in interventional cardiology before shifting the balance of her practice toward prevention, working with patients years before a procedure is ever on the table. She still performs catheterizations and structural interventions herself, and reviews every diagnostic image personally before it reaches a patient's chart.</p>
+      <p>Outside clinic hours, she teaches a first-year seminar on reading the ECG at the local medical school and keeps a small collection of 19th-century anatomical prints in her office, which patients are welcome to ask about.</p>
+      <ul class="credential-list">
+        <li>Board Certified, Cardiovascular Disease &amp; Interventional Cardiology</li>
+        <li>Fellow, American College of Cardiology (FACC)</li>
+        <li>Member, Society for Cardiovascular Angiography and Interventions</li>
+        <li>Clinical faculty, cardiovascular medicine seminar series</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="pulse brass reveal" style="max-width:1120px; margin:0 auto; padding:0 32px;">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0 30 H520 L540 8 L560 52 L580 30 H1200"/>
+  </svg>
+</div>
+
+<section id="specialties">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Areas of Practice</div>
+        <h2>Where care is focused</h2>
+      </div>
+      <p class="section-note">Each area draws on the same principle: catch what's changing in the heart before it becomes an emergency.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card reveal">
+        <span class="num mono">01</span>
+        <h3>Interventional Cardiology</h3>
+        <p>Catheterizations, angioplasty, and stent placement for blocked or narrowing coronary arteries, performed with a focus on the least invasive path to recovery.</p>
+      </div>
+      <div class="spec-card reveal">
+        <span class="num mono">02</span>
+        <h3>Preventive Cardiology</h3>
+        <p>Risk assessment, cholesterol and blood pressure management, and long-term lifestyle plans built around a patient's actual daily life, not a generic chart.</p>
+      </div>
+      <div class="spec-card reveal">
+        <span class="num mono">03</span>
+        <h3>Echocardiography &amp; Diagnostics</h3>
+        <p>In-office echocardiograms, stress testing, and Holter monitoring, read personally and explained in plain language during the same visit whenever possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Training &amp; Career</div>
+        <h2>A record, in order</h2>
+      </div>
+      <p class="section-note">The path from medical school to independent practice, unedited.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="tl-year mono">2003 — 2007</span>
+        <h3>Doctor of Medicine</h3>
+        <p>Completed medical training with a focus on internal medicine, graduating with distinction in cardiovascular research.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year mono">2007 — 2010</span>
+        <h3>Residency, Internal Medicine</h3>
+        <p>Three-year residency at a university teaching hospital, serving as chief resident in the final year.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year mono">2010 — 2013</span>
+        <h3>Fellowship, Interventional Cardiology</h3>
+        <p>Sub-specialty training in coronary and structural intervention, including advanced catheterization technique.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year mono">2013 — 2019</span>
+        <h3>Attending Cardiologist, Regional Medical Center</h3>
+        <p>Built and led the hospital's preventive cardiology program alongside a full interventional caseload.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="tl-year mono">2019 — Present</span>
+        <h3>Founder, Marsh Cardiology Associates</h3>
+        <p>Independent practice built around longer visits, same-week diagnostics, and continuity of care from first consult through recovery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="philosophy reveal">
+    <div class="wrap">
+      <blockquote>"Patients don't need every detail of their echocardiogram. They need to know I looked at it myself, and that I'll tell them the truth about what I saw."</blockquote>
+      <cite>— Dr. Elena Marsh, on her approach to diagnosis</cite>
+    </div>
+  </div>
+</div>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">From Patients</div>
+        <h2>In their own words</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p>"I came in expecting a ten-minute appointment and left forty-five minutes later actually understanding my own arrhythmia. That's never happened before."</p>
+        <div class="testi-who"><span class="dot"></span> R.T., patient since 2021</div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"After my stent, Dr. Marsh called me herself two days later to check in. Not a nurse, not a form letter. Her."</p>
+        <div class="testi-who"><span class="dot"></span> J.O., patient since 2019</div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"She caught something on a routine echo that two other doctors had missed. I don't say that lightly."</p>
+        <div class="testi-who"><span class="dot"></span> M.K., patient since 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pulse reveal" style="max-width:1120px; margin:0 auto; padding:0 32px;">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0 30 H480 L495 15 L510 45 L525 30 H700 L715 10 L730 50 L745 30 H1200"/>
+  </svg>
+</div>
+
+<section id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Research &amp; Teaching</div>
+        <h2>Current interests</h2>
+      </div>
+      <p class="section-note">Ongoing clinical interests that shape how Dr. Marsh practices day to day.</p>
+    </div>
+    <div class="research-list">
+      <div class="research-item reveal">
+        <span class="tag">Clinical Focus</span>
+        <div>
+          <h3>Early risk detection in patients under 50</h3>
+          <p>Studying which combinations of family history, biomarkers, and imaging most reliably flag risk a decade before symptoms appear.</p>
+        </div>
+      </div>
+      <div class="research-item reveal">
+        <span class="tag">Teaching</span>
+        <div>
+          <h3>ECG interpretation seminar</h3>
+          <p>A hands-on first-year course built around real, de-identified strips from two decades of practice.</p>
+        </div>
+      </div>
+      <div class="research-item reveal">
+        <span class="tag">Ongoing Work</span>
+        <div>
+          <h3>Recovery communication after intervention</h3>
+          <p>Looking at how the way a diagnosis is explained affects a patient's adherence to post-procedure care.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get in Touch</div>
+      <h2 style="margin-bottom:28px;">Book a visit</h2>
+      <dl>
+        <div>
+          <dt>Office</dt>
+          <dd>Marsh Cardiology Associates<br>418 Alder Street, Suite 300</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd>(555) 014-2290</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>appointments@marshcardiology.example</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Mon–Thu, 8:00 AM – 5:00 PM<br>Fri, 8:00 AM – 1:00 PM</dd>
+        </div>
+      </dl>
+    </div>
+    <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.form-status').textContent='Thanks — this form is a design preview and isn\'t connected yet. Please call or email to book.';">
+      <div class="form-field">
+        <label for="name">Full name</label>
+        <input id="name" type="text" placeholder="Jordan Lee" required>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="jordan@example.com" required>
+      </div>
+      <div class="form-field">
+        <label for="reason">Reason for visit</label>
+        <textarea id="reason" placeholder="Briefly describe what brings you in"></textarea>
+      </div>
+      <button type="submit" class="btn btn-solid" style="border:none;">Request Appointment</button>
+      <p class="form-status" style="margin-top:14px; font-size:13px; color:var(--ink-soft);"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Marsh Cardiology Associates.</span>
+    <span class="mono">Patient portal &amp; records available on request.</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  }, {threshold:0.2});
+  document.querySelectorAll('.reveal, .pulse').forEach(el=>io.observe(el));
+
+  // hero pulse draws in immediately on load
+  window.addEventListener('load', ()=>{
+    document.getElementById('pulse-hero').classList.add('in-view');
+  });
+</script>
+
+</body>
+</html>
